@@ -87,7 +87,7 @@ for deb in debs:
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["ar", "x", deb], cwd=tmp, check=True)
         data_tar = glob.glob(os.path.join(tmp, "data.tar.*"))[0]
-        subprocess.run(["tar", "-xpf", data_tar, "-C", "/"], check=True)
+        subprocess.run(["tar", "--keep-directory-symlink", "-xpf", data_tar, "-C", "/"], check=True)
         ctrl_tar = glob.glob(os.path.join(tmp, "control.tar.*"))
         if ctrl_tar:
             cdir = os.path.join(tmp, "ctrl")
